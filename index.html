@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="bn" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOOYAH ARENA BD — ফ্রি ফায়ার ইস্পোর্টস টুর্নামেন্ট ও স্লট বুকিং</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Hind Siliguri for clean Bengali & Teko / Rajdhani for bold esports display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Hind Siliguri', 'sans-serif'],
+            display: ['Rajdhani', 'Hind Siliguri', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#09090b',
+            charcoal: '#111115',
+            surface: '#17171d',
+            ember: '#ff5500',
+            flame: '#ff7b00',
+            amberforge: '#f59e0b',
+          },
+          boxShadow: {
+            ember: '0 0 25px -5px rgba(255, 85, 0, 0.35)',
+            amberGlow: '0 0 20px -4px rgba(245, 158, 11, 0.3)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* কাস্টম স্ক্রলবার ও ইস্পোর্টস টেক্সচার */
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(255, 85, 0, 0.14) 0%, transparent 55%),
+        linear-gradient(to bottom, rgba(17, 17, 21, 0.85), rgba(9, 9, 11, 0.98));
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .esports-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .slot-card {
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+
+    .slot-card:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    /* কাস্টম স্ক্রলবার */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #ff5500;
+    }
+  </style>
+</head>
+<body class="esports-grid-bg antialiased selection:bg-ember selection:text-white">
+  <!-- টপ নোটিফিকেশন বার -->
+  <div class="bg-gradient-to-r from-ember/20 via-flame/20 to-amberforge/20 border-b border-ember/30 text-xs sm:text-sm py-2 px-3">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 text-amber-200 font-medium">
+        <span class="inline-block w-2 h-2 rounded-full bg-ember animate-ping"></span>
+        <span>লাইভ রেজিস্ট্রেশন চলছে: আজকের ১v১, ২v২, ৩v৩ এবং ৪v৪ কাস্টম টুর্নামেন্টের স্লট বুক করুন!</span>
+      </div>
+      <div class="text-zinc-300 text-xs">
+        রুম আইডি ও পাসওয়ার্ড: <span class="text-amberforge font-semibold">ম্যাচ শুরুর ১০ মিনিট আগে</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- হেডার / নেভিগেশন -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-obsidian/85 border-b border-zinc-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- ব্র্যান্ড লোগো -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-ember via-flame to-amberforge p-[1px] shadow-ember">
+          <div class="w-full h-full rounded-[11px] bg-obsidian flex items-center justify-center">
+            <svg class="w-6 h-6 text-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-display text-xl sm:text-2xl font-bold tracking-wider text-white">
+              BOOYAH <span class="text-flame">ARENA</span>
+            </span>
+            <span class="hidden sm:inline-block text-[11px] font-bold uppercase px-2 py-0.5 rounded-md bg-ember/15 text-flame border border-ember/30">
+              BD ESPORTS
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-zinc-400">ফ্রি ফায়ার কাস্টম টুর্নামেন্ট ও স্লট ম্যানেজমেন্ট</p>
+        </div>
+      </a>
+
+      <!-- কুইক অ্যাকশন বাটন -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          type="button"
+          onclick="openMyBookingsModal()"
+          class="px-3 sm:px-4 py-2 rounded-xl bg-surface hover:bg-zinc-800 border border-zinc-700/80 text-xs sm:text-sm font-semibold text-zinc-100 flex items-center gap-2 transition cursor-pointer"
+        >
+          <svg class="w-4 h-4 text-amberforge" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" />
+          </svg>
+          <span>আমার বুকিং</span>
+          <span id="headerBookingBadge" class="px-1.5 py-0.5 text-[11px] rounded-full bg-ember text-white font-bold">0</span>
+        </button>
+
+        <a
+          href="#slots-section"
+          class="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-ember to-flame hover:brightness-110 text-white text-sm font-bold shadow-ember transition"
+        >
+          <span>স্লট বুক করুন</span>
+          <span>→</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-8 sm:space-y-12">
+    <!-- হিরো সেকশন -->
+    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-charcoal via-surface to-obsidian border border-zinc-800/90 p-5 sm:p-8 lg:p-10 shadow-2xl">
+      <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-ember/15 blur-3xl pointer-events-none"></div>
+      <div class="absolute -left-16 -bottom-16 w-64 h-64 rounded-full bg-amberforge/10 blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ember/15 border border-ember/30 text-flame text-xs sm:text-sm font-semibold">
+            <span>🔥</span>
+            <span>সিজন ০৪ • ডেইলি ও উইকলি কাস্টম চ্যাম্পিয়নশিপ</span>
+          </div>
+
+          <h1 class="text-2xl sm:text-4xl lg:text-5xl font-bold leading-tight text-white">
+            আপনার স্কোয়াড নামান, <span class="text-transparent bg-clip-text bg-gradient-to-r from-ember via-flame to-amberforge">বুঁইয়াহ</span> ছিনিয়ে নিন!
+          </h1>
+
+          <p class="text-sm sm:text-base text-zinc-300 leading-relaxed max-w-2xl">
+            ১ বনাম ১ সোলো ক্ল্যাশ থেকে শুরু করে ৪ বনাম ৪ ফুল স্কোয়াড ব্যাটল—পছন্দের মোড বেছে নিন, লাইভ স্লট গ্রিড থেকে আপনার পছন্দের স্লট বুক করুন এবং বিকাশ, নগদ বা রকেটের মাধ্যমে ঝটপট রেজিস্ট্রেশন সম্পন্ন করুন।
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a
+              href="#slots-section"
+              class="px-5 py-3 rounded-xl bg-gradient-to-r from-ember to-flame hover:brightness-110 text-white font-bold text-sm sm:text-base shadow-ember transition flex items-center gap-2"
+            >
+              <span>এখনই স্লট বুক করুন</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+            <a
+              href="#schedule-rules"
+              class="px-5 py-3 rounded-xl bg-obsidian/80 hover:bg-zinc-900 border border-zinc-700 text-zinc-200 font-semibold text-sm sm:text-base transition"
+            >
+              সময়সূচি ও নিয়মাবলি
+            </a>
+          </div>
+        </div>
+
+        <!-- ডান পাশের লাইভ স্ট্যাট কার্ডস -->
+        <div class="lg:col-span-5 grid grid-cols-2 gap-3 sm:gap-4">
+          <div class="rounded-2xl bg-obsidian/80 border border-zinc-800 p-4">
+            <p class="text-xs text-zinc-400">মোট প্রাইজ পুল (আজ)</p>
+            <p class="text-xl sm:text-2xl font-bold text-amberforge mt-1">৳ ১২,৫০০+</p>
+            <p class="text-[11px] text-emerald-400 mt-1">✓ ইনস্ট্যান্ট পে-আউট গ্যারান্টি</p>
+          </div>
+          <div class="rounded-2xl bg-obsidian/80 border border-zinc-800 p-4">
+            <p class="text-xs text-zinc-400">সক্রিয় টুর্নামেন্ট</p>
+            <p class="text-xl sm:text-2xl font-bold text-white mt-1">৪ টি মোড</p>
+            <p class="text-[11px] text-zinc-400 mt-1">১v১ • ২v২ • ৩v৩ • ৪v৪</p>
+          </div>
+          <div class="rounded-2xl bg-obsidian/80 border border-zinc-800 p-4">
+            <p class="text-xs text-zinc-400">পেমেন্ট গেটওয়ে</p>
+            <p class="text-base sm:text-lg font-bold text-flame mt-1">bKash • Nagad • Rocket</p>
+            <p class="text-[11px] text-zinc-400 mt-1">স্যান্ড ম্যানুয়াল ভেরিফিকেশন</p>
+          </div>
+          <div class="rounded-2xl bg-obsidian/80 border border-zinc-800 p-4">
+            <p class="text-xs text-zinc-400">ফেয়ার প্লে নীতি</p>
+            <p class="text-base sm:text-lg font-bold text-emerald-400 mt-1">১০০% অ্যান্টি-হ্যাক</p>
+            <p class="text-[11px] text-zinc-400 mt-1">প্যানেল/হ্যাক পেলে স্থায়ী ব্যান</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ১. মোড সিলেক্টর ট্যাব ও ডাইনামিক টুর্নামেন্ট সামারি -->
+    <section id="slots-section" class="space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-flame">ধাপ ১ • টুর্নামেন্ট মোড নির্বাচন</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">ব্যাটল মোড ও সক্রিয় টুর্নামেন্ট বেছে নিন</h2>
+        </div>
+
+        <!-- টুর্নামেন্ট ব্যাচ/শিফট সুইচার -->
+        <div class="flex items-center gap-2 bg-charcoal p-1.5 rounded-2xl border border-zinc-800 self-start md:self-auto">
+          <button
+            type="button"
+            id="batchEveningBtn"
+            onclick="switchBatch('evening')"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-gradient-to-r from-ember to-flame text-white shadow"
+          >
+            সন্ধ্যার সেশন (আজ)
+          </button>
+          <button
+            type="button"
+            id="batchNightBtn"
+            onclick="switchBatch('night')"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-zinc-400 hover:text-white"
+          >
+            রাতের চ্যাম্পিয়নশিপ
+          </button>
+        </div>
+      </div>
+
+      <!-- ৪টি মোড ট্যাব (1v1, 2v2, 3v3, 4v4) -->
+      <div id="modeTabsContainer" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <!-- JS দিয়ে রেন্ডার হবে -->
+      </div>
+
+      <!-- নির্বাচিত মোডের বিস্তারিত তথ্য বার -->
+      <div id="selectedModeBanner" class="rounded-2xl bg-charcoal/95 border border-zinc-800 p-4 sm:p-6 shadow-xl">
+        <!-- JS দিয়ে ডাইনামিকভাবে আপডেট হবে -->
+      </div>
+    </section>
+
+    <!-- ২. ইন্টারঅ্যাক্টিভ স্লট বুকিং গ্রিড -->
+    <section class="rounded-3xl bg-charcoal/90 border border-zinc-800/90 p-5 sm:p-7 space-y-6 shadow-2xl">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-zinc-800 pb-5">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-amberforge">ধাপ ২ • লাইভ স্লট গ্রিড</span>
+            <span id="gridModeBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-ember/20 text-flame border border-ember/30">
+              1 vs 1 Solo Clash
+            </span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-bold text-white mt-1">খালি স্লটে ক্লিক করে আপনার অবস্থান নিশ্চিত করুন</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 mt-0.5">
+            সবুজ/নিউট্রাল খালি স্লটে ট্যাপ বা ক্লিক করুন। বুক করা স্লটের ওপর ক্লিক করলে টিমের তথ্য দেখা যাবে।
+          </p>
+        </div>
+
+        <!-- লেজেন্ড ও ফিল্টার -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm">
+          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-obsidian border border-zinc-800">
+            <span class="w-3 h-3 rounded-sm bg-emerald-500/80"></span>
+            <span class="text-zinc-300">খালি (<span id="availableCountText" class="font-bold text-white">0</span>)</span>
+          </div>
+          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-obsidian border border-zinc-800">
+            <span class="w-3 h-3 rounded-sm bg-rose-500/80"></span>
+            <span class="text-zinc-300">বুকড (<span id="bookedCountText" class="font-bold text-white">0</span>)</span>
+          </div>
+          <button
+            type="button"
+            onclick="toggleSlotFilter()"
+            id="slotFilterBtn"
+            class="px-3 py-1.5 rounded-xl bg-surface hover:bg-zinc-800 border border-zinc-700 text-amberforge font-semibold transition cursor-pointer"
+          >
+            সব স্লট দেখানো হচ্ছে
+          </button>
+        </div>
+      </div>
+
+      <!-- স্লট কার্ড গ্রিড -->
+      <div id="slotsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3.5 sm:gap-4">
+        <!-- JS দিয়ে জেনারেট হবে -->
+      </div>
+    </section>
+
+    <!-- ৩. লাইভ টুর্নামেন্ট সময়সূচি, ম্যাচ ব্র্যাকেট ও নিয়মাবলি -->
+    <section id="schedule-rules" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- বাম পাশ: সময়সূচি ও ম্যাচ ব্র্যাকেট ওভারভিউ (৭ কলাম) -->
+      <div class="lg:col-span-7 rounded-3xl bg-charcoal/90 border border-zinc-800 p-5 sm:p-7 space-y-6">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-flame">ম্যাচ ফ্লো ও ব্র্যাকেট</span>
+            <h3 class="text-xl sm:text-2xl font-bold text-white mt-0.5">টুর্নামেন্ট সময়সূচি ও নকআউট কাঠামো</h3>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+            ● নির্ধারিত সময়সূচি
+          </span>
+        </div>
+
+        <!-- রাউন্ড / ব্র্যাকেট স্টেপস -->
+        <div class="space-y-3">
+          <div class="rounded-2xl bg-obsidian/80 border border-zinc-800/90 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-ember/20 border border-ember/40 text-flame font-bold flex items-center justify-center shrink-0">
+                R1
+              </div>
+              <div>
+                <h4 class="font-bold text-white text-sm sm:text-base">রাউন্ড ১: কোয়ালিফায়ার ও স্লট লক</h4>
+                <p class="text-xs sm:text-sm text-zinc-400">ম্যাচ শুরুর ২০ মিনিট আগে স্লট লক এবং পেমেন্ট ভেরিফিকেশন সম্পন্ন করা হয়।</p>
+              </div>
+            </div>
+            <span class="text-xs font-semibold px-3 py-1 rounded-lg bg-zinc-900 text-amberforge border border-zinc-700/70 self-start sm:self-center shrink-0">
+              ম্যাচের ২০ মি. পূর্বে
+            </span>
+          </div>
+
+          <div class="rounded-2xl bg-obsidian/80 border border-zinc-800/90 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-amberforge/20 border border-amberforge/40 text-amberforge font-bold flex items-center justify-center shrink-0">
+                ID
+              </div>
+              <div>
+                <h4 class="font-bold text-white text-sm sm:text-base">রুম আইডি (Room ID) ও পাসওয়ার্ড প্রদান</h4>
+                <p class="text-xs sm:text-sm text-zinc-400">বুকিং টিকিট প্যানেল ও নির্ধারিত হোয়াটসঅ্যাপ গ্রুপে রুম আইডি ও পাসওয়ার্ড দেওয়া হয়।</p>
+              </div>
+            </div>
+            <span class="text-xs font-semibold px-3 py-1 rounded-lg bg-zinc-900 text-emerald-400 border border-zinc-700/70 self-start sm:self-center shrink-0">
+              ম্যাচের ১০ মি. পূর্বে
+            </span>
+          </div>
+
+          <div class="rounded-2xl bg-obsidian/80 border border-zinc-800/90 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 font-bold flex items-center justify-center shrink-0">
+                FIN
+              </div>
+              <div>
+                <h4 class="font-bold text-white text-sm sm:text-base">ফাইনাল শোডাউন ও প্রাইজ ডিস্ট্রিবিউশন</h4>
+                <p class="text-xs sm:text-sm text-zinc-400">স্ক্রিনশট/রেজাল্ট যাচাইয়ের ৩০ মিনিটের মধ্যে বিজয়ীর বিকাশ, নগদ বা রকেটে পুরস্কার পাঠানো হয়।</p>
+              </div>
+            </div>
+            <span class="text-xs font-semibold px-3 py-1 rounded-lg bg-zinc-900 text-amber-300 border border-zinc-700/70 self-start sm:self-center shrink-0">
+              ম্যাচের ৩০ মি. পরে
+            </span>
+          </div>
+        </div>
+
+        <!-- লাইভ ম্যাচ ব্র্যাকেট প্রিভিউ (নির্বাচিত মোড অনুযায়ী) -->
+        <div class="pt-2">
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="text-sm font-bold text-zinc-200">ম্যাচ ব্র্যাকেট ওভারভিউ (<span id="bracketModeLabel" class="text-flame">1 vs 1</span>)</h4>
+            <span class="text-xs text-zinc-400">নকআউট / পয়েন্টস ফরম্যাট</span>
+          </div>
+          <div id="matchBracketPreview" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <!-- JS দিয়ে রেন্ডার হবে -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ডান পাশ: অফিসিয়াল নিয়মাবলি ও পেমেন্ট গাইড (৫ কলাম) -->
+      <div class="lg:col-span-5 rounded-3xl bg-charcoal/90 border border-zinc-800 p-5 sm:p-7 space-y-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amberforge">ফেয়ার প্লে ও নীতিমালা</span>
+          <h3 class="text-xl sm:text-2xl font-bold text-white mt-0.5">টুর্নামেন্টের গুরুত্বপূর্ণ নিয়মাবলি</h3>
+        </div>
+
+        <ul class="space-y-3 text-xs sm:text-sm text-zinc-300">
+          <li class="flex items-start gap-2.5 p-3 rounded-xl bg-obsidian/70 border border-zinc-800/80">
+            <span class="text-rose-400 font-bold mt-0.5">🚫</span>
+            <div>
+              <strong class="text-white">হ্যাক, প্যানেল বা গ্লিচ সম্পূর্ণ নিষিদ্ধ:</strong> কোনো প্রকার হ্যাক, কনফিগ ফাইল, এমবট বা অবৈধ গ্লিচ ব্যবহার করলে তাৎক্ষণিক ডিসকোয়ালিফাই ও স্থায়ী ব্যান করা হবে।
+            </div>
+          </li>
+          <li class="flex items-start gap-2.5 p-3 rounded-xl bg-obsidian/70 border border-zinc-800/80">
+            <span class="text-amberforge font-bold mt-0.5">🆔</span>
+            <div>
+              <strong class="text-white">সঠিক ইন-গেম UID বাধ্যতামূলক:</strong> বুকিংয়ের সময় দেওয়া ফ্রি ফায়ার UID এবং গেমে প্রবেশ করা প্লেয়ারের UID অবশ্যই মিলতে হবে।
+            </div>
+          </li>
+          <li class="flex items-start gap-2.5 p-3 rounded-xl bg-obsidian/70 border border-zinc-800/80">
+            <span class="text-emerald-400 font-bold mt-0.5">⏰</span>
+            <div>
+              <strong class="text-white">সময়মতো রুমে প্রবেশ:</strong> রুম আইডি ও পাসওয়ার্ড পাওয়ার পর নির্ধারিত সময়ে রুমে ঢুকতে হবে। দেরি করলে স্লট বাতিল হতে পারে এবং এন্ট্রি ফি ফেরতযোগ্য নয়।
+            </div>
+          </li>
+          <li class="flex items-start gap-2.5 p-3 rounded-xl bg-obsidian/70 border border-zinc-800/80">
+            <span class="text-flame font-bold mt-0.5">🏆</span>
+            <div>
+              <strong class="text-white">পুরস্কার বিতরণ:</strong> ম্যাচ শেষে বুইয়াহ ও কিল স্ক্রিনশট যাচাই করে ৩০ মিনিটের মধ্যে নির্ধারিত মোবাইল ব্যাংকিং নম্বরে প্রাইজ মানি পাঠানো হয়।
+            </div>
+          </li>
+        </ul>
+
+        <!-- পেমেন্ট নম্বর বক্স -->
+        <div class="rounded-2xl bg-gradient-to-br from-ember/15 to-amberforge/10 border border-ember/30 p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-amberforge">অফিশিয়াল এন্ট্রি ফি নম্বর (Send Money)</span>
+            <span class="text-[11px] px-2 py-0.5 rounded bg-obsidian/80 text-zinc-300">পার্সোনাল</span>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <div>
+              <p class="text-base sm:text-lg font-bold text-white tracking-wide">017XX-XXXXXX</p>
+              <p class="text-xs text-zinc-300">bKash / Nagad / Rocket</p>
+            </div>
+            <button
+              type="button"
+              onclick="copyPaymentNumber()"
+              class="px-3 py-2 rounded-xl bg-obsidian hover:bg-zinc-900 border border-zinc-700 text-xs font-bold text-amberforge transition cursor-pointer"
+            >
+              নম্বর কপি করুন
+            </button>
+          </div>
+          <p id="copyFeedback" class="text-xs text-emerald-400 hidden">✓ পেমেন্ট নম্বর ক্লিপবোর্ডে কপি হয়েছে!</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ফুটার -->
+  <footer class="border-t border-zinc-800/90 bg-obsidian/95 mt-12 py-7 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-zinc-400">
+      <div class="flex items-center gap-2">
+        <span class="font-display font-bold text-white text-base">BOOYAH <span class="text-flame">ARENA</span></span>
+        <span>• ফ্রি ফায়ার ইস্পোর্টস টুর্নামেন্ট প্ল্যাটফর্ম</span>
+      </div>
+      <p class="text-center sm:text-right text-xs text-zinc-500">
+        এই ওয়েবসাইটটি Garena Free Fire-এর সাথে সরাসরি অনুমোদিত নয়। ফেয়ার প্লে ও দায়িত্বশীল গেমিং অনুসরণ করুন।
+      </p>
+    </div>
+  </footer>
+
+  <!-- স্লট বুকিং মডাল -->
+  <div
+    id="bookingModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="relative w-full max-w-lg rounded-3xl bg-charcoal border border-zinc-700/90 shadow-2xl overflow-hidden my-auto">
+      <!-- মডাল হেডার -->
+      <div class="px-5 sm:px-6 py-4 bg-gradient-to-r from-ember/20 via-flame/15 to-transparent border-b border-zinc-800 flex items-center justify-between">
+        <div>
+          <span class="text-xs font-bold text-flame uppercase tracking-wider">স্লট রেজিস্ট্রেশন ফর্ম</span>
+          <h3 id="bookingModalTitle" class="text-lg sm:text-xl font-bold text-white">স্লট #০১ বুকিং করুন</h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeBookingModal()"
+          class="w-9 h-9 rounded-xl bg-obsidian/80 hover:bg-zinc-800 border border-zinc-700 text-zinc-300 hover:text-white flex items-center justify-center transition cursor-pointer"
+          aria-label="বন্ধ করুন"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- বুকিং ফর্ম -->
+      <form id="slotBookingForm" onsubmit="handleBookingSubmit(event)" class="p-5 sm:p-6 space-y-4">
+        <div class="rounded-2xl bg-obsidian/90 border border-zinc-800 p-3.5 flex items-center justify-between text-xs sm:text-sm">
+          <div>
+            <p class="text-zinc-400">নির্বাচিত মোড ও সেশন</p>
+            <p id="modalModeSummary" class="font-bold text-white mt-0.5">1 vs 1 Solo Clash • সন্ধ্যার সেশন</p>
+          </div>
+          <div class="text-right">
+            <p class="text-zinc-400">এন্ট্রি ফি</p>
+            <p id="modalEntryFee" class="text-base sm:text-lg font-bold text-amberforge">৳ ৩০</p>
+          </div>
+        </div>
+
+        <!-- টিম বা প্লেয়ারের নাম -->
+        <div>
+          <label for="teamNameInput" class="block text-xs sm:text-sm font-semibold text-zinc-200 mb-1.5">
+            টিম বা প্লেয়ারের নাম <span class="text-rose-400">*</span>
+          </label>
+          <input
+            type="text"
+            id="teamNameInput"
+            required
+            placeholder="যেমন: KHULNA HUNTERS বা Rakib_FF"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-zinc-700 focus:border-flame focus:outline-none text-sm text-white placeholder:text-zinc-500"
+          />
+        </div>
+
+        <!-- ফ্রি ফায়ার UID ও WhatsApp -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="ffUidInput" class="block text-xs sm:text-sm font-semibold text-zinc-200 mb-1.5">
+              ফ্রি ফায়ার UID <span class="text-rose-400">*</span>
+            </label>
+            <input
+              type="text"
+              id="ffUidInput"
+              required
+              pattern="[0-9]{6,14}"
+              placeholder="যেমন: 2489103451"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-zinc-700 focus:border-flame focus:outline-none text-sm text-white placeholder:text-zinc-500"
+            />
+          </div>
+
+          <div>
+            <label for="whatsappInput" class="block text-xs sm:text-sm font-semibold text-zinc-200 mb-1.5">
+              WhatsApp নম্বর <span class="text-rose-400">*</span>
+            </label>
+            <input
+              type="tel"
+              id="whatsappInput"
+              required
+              placeholder="017XXXXXXXX"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-zinc-700 focus:border-flame focus:outline-none text-sm text-white placeholder:text-zinc-500"
+            />
+          </div>
+        </div>
+
+        <!-- পেমেন্ট মেথড নির্বাচন (bKash, Nagad, Rocket) -->
+        <div>
+          <label class="block text-xs sm:text-sm font-semibold text-zinc-200 mb-1.5">
+            পেমেন্ট মাধ্যম নির্বাচন করুন <span class="text-rose-400">*</span>
+          </label>
+          <div class="grid grid-cols-3 gap-2.5">
+            <label class="cursor-pointer">
+              <input type="radio" name="paymentMethod" value="bKash" class="peer sr-only" checked />
+              <div class="p-2.5 rounded-xl bg-obsidian border border-zinc-700 peer-checked:border-pink-500 peer-checked:bg-pink-500/15 text-center transition">
+                <span class="block text-sm font-bold text-pink-400">bKash</span>
+                <span class="block text-[11px] text-zinc-400">বিকাশ</span>
+              </div>
+            </label>
+
+            <label class="cursor-pointer">
+              <input type="radio" name="paymentMethod" value="Nagad" class="peer sr-only" />
+              <div class="p-2.5 rounded-xl bg-obsidian border border-zinc-700 peer-checked:border-orange-500 peer-checked:bg-orange-500/15 text-center transition">
+                <span class="block text-sm font-bold text-orange-400">Nagad</span>
+                <span class="block text-[11px] text-zinc-400">নগদ</span>
+              </div>
+            </label>
+
+            <label class="cursor-pointer">
+              <input type="radio" name="paymentMethod" value="Rocket" class="peer sr-only" />
+              <div class="p-2.5 rounded-xl bg-obsidian border border-zinc-700 peer-checked:border-purple-500 peer-checked:bg-purple-500/15 text-center transition">
+                <span class="block text-sm font-bold text-purple-400">Rocket</span>
+                <span class="block text-[11px] text-zinc-400">রকেট</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- ট্রানজেকশন আইডি / রেফারেন্স -->
+        <div>
+          <label for="trxIdInput" class="block text-xs sm:text-sm font-semibold text-zinc-200 mb-1.5">
+            TrxID / পেমেন্ট রেফারেন্স <span class="text-rose-400">*</span>
+          </label>
+          <input
+            type="text"
+            id="trxIdInput"
+            required
+            placeholder="যেমন: TX98K4L2M1 অথবা যে নম্বর থেকে পাঠিয়েছেন"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-zinc-700 focus:border-flame focus:outline-none text-sm text-white placeholder:text-zinc-500"
+          />
+        </div>
+
+        <!-- এরর মেসেজ বক্স -->
+        <p id="bookingFormError" class="text-xs text-rose-400 hidden"></p>
+
+        <!-- সাবমিট বাটন -->
+        <div class="pt-2 flex items-center justify-end gap-3">
+          <button
+            type="button"
+            onclick="closeBookingModal()"
+            class="px-4 py-2.5 rounded-xl bg-obsidian hover:bg-zinc-800 border border-zinc-700 text-sm font-semibold text-zinc-300 transition cursor-pointer"
+          >
+            বাতিল
+          </button>
+          <button
+            type="submit"
+            class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-ember to-flame hover:brightness-110 text-white text-sm font-bold shadow-ember transition cursor-pointer"
+          >
+            বুকিং নিশ্চিত করুন
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- বুকড স্লট ডিটেইলস ও রিসিট/টিকিট মডাল -->
+  <div
+    id="ticketModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="relative w-full max-w-md rounded-3xl bg-charcoal border border-amberforge/50 shadow-2xl overflow-hidden my-auto">
+      <div class="p-5 sm:p-6 space-y-4">
+        <div class="flex items-start justify-between gap-3 border-b border-dashed border-zinc-700 pb-4">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+              ✓ কনফার্মড স্লট টিকিট
+            </span>
+            <h3 id="ticketTitle" class="text-xl font-bold text-white mt-1.5">বুকিং রিসিট</h3>
+            <p id="ticketCode" class="text-xs text-amberforge font-mono mt-0.5">TICKET #FF-1001</p>
+          </div>
+          <button
+            type="button"
+            onclick="closeTicketModal()"
+            class="w-9 h-9 rounded-xl bg-obsidian hover:bg-zinc-800 border border-zinc-700 text-zinc-300 hover:text-white flex items-center justify-center transition cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div id="ticketDetailsBody" class="space-y-2.5 text-xs sm:text-sm">
+          <!-- JS দিয়ে পূরণ হবে -->
+        </div>
+
+        <div class="rounded-2xl bg-obsidian/90 border border-zinc-800 p-3 text-xs text-zinc-400">
+          <strong class="text-amberforge">রুম তথ্য স্ট্যাটাস:</strong> ম্যাচ শুরুর ১০ মিনিট আগে এই টিকিট ও হোয়াটসঅ্যাপে রুম আইডি ও পাসওয়ার্ড আপডেট করা হবে।
+        </div>
+
+        <div class="flex items-center justify-between gap-3 pt-2">
+          <button
+            type="button"
+            id="cancelSlotBtn"
+            class="px-3.5 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 text-xs sm:text-sm font-semibold transition cursor-pointer"
+          >
+            স্লট বাতিল করুন
+          </button>
+          <button
+            type="button"
+            onclick="closeTicketModal()"
+            class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-ember to-flame text-white text-xs sm:text-sm font-bold transition cursor-pointer"
+          >
+            ঠিক আছে
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- "আমার বুকিং" সামারি মডাল -->
+  <div
+    id="myBookingsModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="relative w-full max-w-2xl rounded-3xl bg-charcoal border border-zinc-700 shadow-2xl overflow-hidden my-auto">
+      <div class="px-5 sm:px-6 py-4 border-b border-zinc-800 flex items-center justify-between">
+        <div>
+          <span class="text-xs font-bold text-amberforge uppercase tracking-wider">বুকিং হিস্ট্রি ও টিকিট</span>
+          <h3 class="text-lg sm:text-xl font-bold text-white">আপনার বুক করা স্লটসমূহ</h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeMyBookingsModal()"
+          class="w-9 h-9 rounded-xl bg-obsidian hover:bg-zinc-800 border border-zinc-700 text-zinc-300 hover:text-white flex items-center justify-center transition cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+      <div id="myBookingsList" class="p-5 sm:p-6 max-h-[70vh] overflow-y-auto space-y-3">
+        <!-- JS দিয়ে রেন্ডার হবে -->
+      </div>
+    </div>
+  </div>
+
+  <!-- টোস্ট নোটিফিকেশন -->
+  <div
+    id="toastNotification"
+    class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl bg-charcoal border border-flame/60 px-4 py-3 shadow-2xl text-xs sm:text-sm text-white flex items-center gap-2.5"
+  >
+    <span class="text-flame text-base">🔥</span>
+    <span id="toastMessage">সফলভাবে সম্পন্ন হয়েছে!</span>
+  </div>
+
+  <script>
+    /**
+     * টুর্নামেন্ট ডেটা ও স্টেট ম্যানেজমেন্ট
+     * ১v১, ২v২, ৩v৩ এবং ৪v৪ মোডের জন্য সন্ধ্যা ও রাতের সেশনের তথ্য সংরক্ষণ করা হয়েছে।
+     */
+    const TOURNAMENT_MODES = [
+      {
+        id: '1v1',
+        shortLabel: '1 vs 1',
+        title: 'সোলো ক্ল্যাশ (1 vs 1)',
+        subtitle: 'ওয়ান-অন-ওয়ান কাস্টম ডুয়েল',
+        totalSlots: 8,
+        entryFee: 30,
+        prizePool: 200,
+        perKillPrize: 0,
+        matchFormat: 'বেস্ট অব ৩ (CLASH SQUAD / LONE WOLF)',
+        mapName: 'Iron Cage / Bermuda',
+        times: {
+          evening: 'আজ সন্ধ্যা ৭:০০ PM',
+          night: 'আজ রাত ১০:০০ PM',
+        },
+        brackets: [
+          { stage: 'কোয়ার্টার ডুয়েল', desc: 'স্লট ১–৮ এর মধ্যে সরাসরি ১v১ নকআউট ম্যাচ' },
+          { stage: 'সেমি ডুয়েল', desc: 'বিজয়ী ৪ জন প্লেয়ারের মধ্যে সেমিফাইনাল' },
+          { stage: 'গ্র্যান্ড ডুয়েল', desc: 'ফাইনাল বিজয়ী পাবেন ৳ ২০০ চ্যাম্পিয়ন প্রাইজ' },
+        ],
+      },
+      {
+        id: '2v2',
+        shortLabel: '2 vs 2',
+        title: 'ডুও শোডাউন (2 vs 2)',
+        subtitle: 'দুই জনের পার্টনার স্কোয়াড যুদ্ধ',
+        totalSlots: 8,
+        entryFee: 60,
+        prizePool: 400,
+        perKillPrize: 10,
+        matchFormat: 'ক্ল্যাশ স্কোয়াড (৭ রাউন্ড)',
+        mapName: 'Bermuda Remastered',
+        times: {
+          evening: 'আজ সন্ধ্যা ৮:০০ PM',
+          night: 'আজ রাত ১০:৪৫ PM',
+        },
+        brackets: [
+          { stage: 'রাউন্ড ১ (৮ ডুও)', desc: '৪টি সমান্তরাল ২v২ ডুও ম্যাচ অনুষ্ঠিত হবে' },
+          { stage: 'সেমিফাইনাল', desc: 'শীর্ষ ৪টি ডুও টিম পরবর্তী রাউন্ডে উঠবে' },
+          { stage: 'ফাইনাল বুইয়াহ', desc: 'চ্যাম্পিয়ন ৳ ৪০০ + প্রতি কিল ৳ ১০ বোনাস' },
+        ],
+      },
+      {
+        id: '3v3',
+        shortLabel: '3 vs 3',
+        title: 'ট্রিও স্কোয়াড (3 vs 3)',
+        subtitle: 'তিন জনের হাই-ইন্টেনসিটি ট্রিও ব্যাটল',
+        totalSlots: 12,
+        entryFee: 90,
+        prizePool: 800,
+        perKillPrize: 15,
+        matchFormat: 'ক্ল্যাশ স্কোয়াড / ব্যাটল রয়্যাল ট্রিও',
+        mapName: 'Purgatory / Bermuda',
+        times: {
+          evening: 'আজ রাত ৯:০০ PM',
+          night: 'আজ রাত ১১:৩০ PM',
+        },
+        brackets: [
+          { stage: 'গ্রুপ প্লে (১২ ট্রিও)', desc: 'স্লট ১–১২ থেকে পয়েন্ট ও নকআউট বাছাই' },
+          { stage: 'কোয়ালিফায়ার', desc: 'সেরা ৬টি ট্রিও স্কোয়াড সেমি পর্বে লড়বে' },
+          { stage: 'চ্যাম্পিয়নশিপ', desc: 'প্রথম স্থান ৳ ৮০০ + কিল বোনাস ৳ ১৫/কিল' },
+        ],
+      },
+      {
+        id: '4v4',
+        shortLabel: '4 vs 4',
+        title: 'ফুল স্কোয়াড ব্যাটল (4 vs 4)',
+        subtitle: '১২ টিমের মেগা স্কোয়াড বুইয়াহ শোডাউন',
+        totalSlots: 12,
+        entryFee: 120,
+        prizePool: 1200,
+        perKillPrize: 20,
+        matchFormat: 'ব্যাটল রয়্যাল / কাস্টম স্কোয়াড',
+        mapName: 'Bermuda / Nexterra',
+        times: {
+          evening: 'আজ রাত ৯:৪৫ PM',
+          night: 'আজ রাত ১২:১৫ AM',
+        },
+        brackets: [
+          { stage: 'লবি ড্রপ (১২ স্কোয়াড)', desc: 'সকল ১২টি স্কোয়াড একসাথে মূল লবিতে নামবে' },
+          { stage: 'জোন রোটেশন', desc: 'সার্ভাইভাল ও কিল পয়েন্টের ভিত্তিতে র‍্যাংকিং' },
+          { stage: 'গ্র্যান্ড বুইয়াহ', desc: '১ম স্থান ৳ ১,২০০ + ২য় স্থান ৳ ৫০০ + কিল ৳ ২০' },
+        ],
+      },
+    ];
+
+    // বর্তমান অ্যাপ্লিকেশন স্টেট
+    const appState = {
+      activeBatch: 'evening', // 'evening' | 'night'
+      activeModeId: '1v1',
+      showOnlyAvailable: false,
+      pendingSlotNumber: null,
+      // কি: `${batch}_${modeId}_${slotNumber}` -> বুকিং অবজেক্ট
+      bookings: {},
+    };
+
+    /**
+     * প্রাথমিক ডেমো বুকিং তৈরি করে যাতে ব্যবহারকারী সাথে সাথে বুকড ও খালি উভয় স্লট দেখতে পারেন
+     */
+    function seedInitialBookings() {
+      const demoEntries = [
+        {
+          key: 'evening_1v1_1',
+          batch: 'evening',
+          modeId: '1v1',
+          slotNumber: 1,
+          teamName: 'ShadowBlade_FF',
+          ffUid: '1928374650',
+          whatsapp: '01711000001',
+          paymentMethod: 'bKash',
+          trxId: 'BK882190AA',
+          ticketCode: 'FF-EV-101',
+          bookedAt: 'সন্ধ্যা ৫:২০',
+        },
+        {
+          key: 'evening_1v1_3',
+          batch: 'evening',
+          modeId: '1v1',
+          slotNumber: 3,
+          teamName: 'KhulnaSniper99',
+          ffUid: '3049581726',
+          whatsapp: '01811000002',
+          paymentMethod: 'Nagad',
+          trxId: 'NG441092BB',
+          ticketCode: 'FF-EV-103',
+          bookedAt: 'সন্ধ্যা ৫:৩৫',
+        },
+        {
+          key: 'evening_2v2_2',
+          batch: 'evening',
+          modeId: '2v2',
+          slotNumber: 2,
+          teamName: 'TEAM PHOENIX DUO',
+          ffUid: '5566778899',
+          whatsapp: '01911000003',
+          paymentMethod: 'bKash',
+          trxId: 'BK773120CC',
+          ticketCode: 'FF-EV-202',
+          bookedAt: 'সন্ধ্যা ৫:৪০',
+        },
+        {
+          key: 'evening_4v4_1',
+          batch: 'evening',
+          modeId: '4v4',
+          slotNumber: 1,
+          teamName: 'ROYAL BENGAL ESPORTS',
+          ffUid: '9988776655',
+          whatsapp: '01611000004',
+          paymentMethod: 'Rocket',
+          trxId: 'RK991234DD',
+          ticketCode: 'FF-EV-401',
+          bookedAt: 'সন্ধ্যা ৫:৫০',
+        },
+      ];
+
+      demoEntries.forEach((entry) => {
+        appState.bookings[entry.key] = entry;
+      });
+    }
+
+    // সেশন পরিবর্তন (সন্ধ্যা / রাত)
+    function switchBatch(batch) {
+      appState.activeBatch = batch;
+
+      const eveningBtn = document.getElementById('batchEveningBtn');
+      const nightBtn = document.getElementById('batchNightBtn');
+
+      if (batch === 'evening') {
+        eveningBtn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-gradient-to-r from-ember to-flame text-white shadow';
+        nightBtn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-zinc-400 hover:text-white';
+      } else {
+        nightBtn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-gradient-to-r from-ember to-flame text-white shadow';
+        eveningBtn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-zinc-400 hover:text-white';
+      }
+
+      renderAll();
+      showToast(batch === 'evening' ? 'সন্ধ্যার সেশনের টুর্নামেন্ট দেখানো হচ্ছে' : 'রাতের চ্যাম্পিয়নশিপ সেশন দেখানো হচ্ছে');
+    }
+
+    // মোড পরিবর্তন (1v1, 2v2, 3v3, 4v4)
+    function selectMode(modeId) {
+      appState.activeModeId = modeId;
+      renderAll();
+    }
+
+    // ফিল্টার টগল (সব স্লট vs শুধু খালি স্লট)
+    function toggleSlotFilter() {
+      appState.showOnlyAvailable = !appState.showOnlyAvailable;
+      const btn = document.getElementById('slotFilterBtn');
+      btn.textContent = appState.showOnlyAvailable ? 'শুধু খালি স্লট (সব দেখুন)' : 'সব স্লট দেখানো হচ্ছে';
+      renderSlotsGrid();
+    }
+
+    // বর্তমান নির্বাচিত মোডের অবজেক্ট পাওয়া
+    function getCurrentMode() {
+      return TOURNAMENT_MODES.find((m) => m.id === appState.activeModeId) || TOURNAMENT_MODES[0];
+    }
+
+    // বুকিং কি তৈরি করা
+    function getBookingKey(slotNumber, modeId = appState.activeModeId, batch = appState.activeBatch) {
+      return `${batch}_${modeId}_${slotNumber}`;
+    }
+
+    // স্লট সংখ্যা বাংলায় বা শূন্য প্যাডিংসহ ফরম্যাট করা
+    function formatSlotNumber(num) {
+      return String(num).padStart(2, '0');
+    }
+
+    // মোড ট্যাব রেন্ডার
+    function renderModeTabs() {
+      const container = document.getElementById('modeTabsContainer');
+      container.innerHTML = '';
+
+      TOURNAMENT_MODES.forEach((mode) => {
+        const isSelected = mode.id === appState.activeModeId;
+        const bookedCount = Array.from({ length: mode.totalSlots }, (_, idx) => idx + 1)
+          .filter((num) => Boolean(appState.bookings[getBookingKey(num, mode.id, appState.activeBatch)])).length;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectMode(mode.id);
+        btn.className = `text-left rounded-2xl p-4 sm:p-5 border transition cursor-pointer ${
+          isSelected
+            ? 'bg-gradient-to-br from-ember/20 via-charcoal to-obsidian border-flame shadow-ember'
+            : 'bg-charcoal/80 hover:bg-surface border-zinc-800 hover:border-zinc-700'
+        }`;
+
+        btn.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-display text-xl sm:text-2xl font-bold ${isSelected ? 'text-flame' : 'text-white'}">
+              ${mode.shortLabel}
+            </span>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${
+              isSelected ? 'bg-flame text-obsidian' : 'bg-obsidian text-zinc-300 border border-zinc-700'
+            }">
+              ${bookedCount}/${mode.totalSlots} বুকড
+            </span>
+          </div>
+          <p class="text-sm font-bold text-white mt-1.5">${mode.title}</p>
+          <p class="text-xs text-zinc-400 mt-0.5">${mode.subtitle}</p>
+          <div class="mt-3 pt-3 border-t border-zinc-800/80 flex items-center justify-between text-xs">
+            <span class="text-zinc-400">এন্ট্রি: <strong class="text-white">৳ ${mode.entryFee}</strong></span>
+            <span class="text-amberforge font-bold">প্রাইজ: ৳ ${mode.prizePool}</span>
+          </div>
+        `;
+
+        container.appendChild(btn);
+      });
+    }
+
+    // নির্বাচিত মোডের ডাইনামিক ব্যানার রেন্ডার
+    function renderSelectedModeBanner() {
+      const mode = getCurrentMode();
+      const banner = document.getElementById('selectedModeBanner');
+      const matchTime = mode.times[appState.activeBatch];
+      const batchLabel = appState.activeBatch === 'evening' ? 'সন্ধ্যার সেশন' : 'রাতের চ্যাম্পিয়নশিপ';
+
+      const bookedCount = Array.from({ length: mode.totalSlots }, (_, idx) => idx + 1)
+        .filter((num) => Boolean(appState.bookings[getBookingKey(num)])).length;
+      const availableCount = mode.totalSlots - bookedCount;
+
+      banner.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-center">
+          <div class="lg:col-span-2">
+            <div class="flex items-center gap-2 text-xs text-flame font-semibold">
+              <span>${batchLabel}</span>
+              <span>•</span>
+              <span>${mode.mapName}</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold text-white mt-0.5">${mode.title}</h3>
+            <p class="text-xs text-zinc-400 mt-0.5">${mode.matchFormat}</p>
+          </div>
+
+          <div class="rounded-xl bg-obsidian/80 border border-zinc-800/90 p-3">
+            <p class="text-[11px] text-zinc-400">এন্ট্রি ফি</p>
+            <p class="text-lg font-bold text-white mt-0.5">৳ ${mode.entryFee}</p>
+            <p class="text-[11px] text-zinc-400">${mode.id === '1v1' ? 'প্রতি প্লেয়ার' : 'প্রতি টিম/স্কোয়াড'}</p>
+          </div>
+
+          <div class="rounded-xl bg-obsidian/80 border border-zinc-800/90 p-3">
+            <p class="text-[11px] text-zinc-400">মোট প্রাইজ পুল</p>
+            <p class="text-lg font-bold text-amberforge mt-0.5">৳ ${mode.prizePool}</p>
+            <p class="text-[11px] text-emerald-400">${mode.perKillPrize > 0 ? `কিল বোনাস: ৳ ${mode.perKillPrize}/কিল` : 'উইনার টেকস অল'}</p>
+          </div>
+
+          <div class="rounded-xl bg-obsidian/80 border border-zinc-800/90 p-3">
+            <p class="text-[11px] text-zinc-400">ম্যাচের সময় ও স্লট</p>
+            <p class="text-sm font-bold text-white mt-0.5">${matchTime}</p>
+            <p class="text-[11px] text-flame font-semibold mt-0.5">${availableCount} টি স্লট খালি আছে</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // স্লট গ্রিড রেন্ডার
+    function renderSlotsGrid() {
+      const mode = getCurrentMode();
+      const grid = document.getElementById('slotsGrid');
+      const badge = document.getElementById('gridModeBadge');
+      const availableCountEl = document.getElementById('availableCountText');
+      const bookedCountEl = document.getElementById('bookedCountText');
+
+      badge.textContent = `${mode.shortLabel} • ${mode.title}`;
+      grid.innerHTML = '';
+
+      let availableTotal = 0;
+      let bookedTotal = 0;
+
+      for (let slotNum = 1; slotNum <= mode.totalSlots; slotNum++) {
+        const booking = appState.bookings[getBookingKey(slotNum)];
+        if (booking) {
+          bookedTotal++;
+        } else {
+          availableTotal++;
+        }
+
+        if (appState.showOnlyAvailable && booking) {
+          continue;
+        }
+
+        const card = document.createElement('button');
+        card.type = 'button';
+
+        if (booking) {
+          // বুক করা স্লট কার্ড
+          card.onclick = () => openTicketModal(slotNum);
+          card.className =
+            'slot-card text-left rounded-2xl bg-gradient-to-br from-rose-950/35 via-obsidian to-obsidian border border-rose-500/40 hover:border-rose-400 p-4 flex flex-col justify-between gap-3 cursor-pointer';
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-display text-lg font-bold text-white">SLOT #${formatSlotNumber(slotNum)}</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                বুকড
+              </span>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-white truncate">${escapeHtml(booking.teamName)}</p>
+              <p class="text-xs text-zinc-400 mt-0.5">UID: <span class="text-zinc-200 font-mono">${escapeHtml(booking.ffUid)}</span></p>
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-zinc-400 pt-2 border-t border-zinc-800/80">
+              <span>${escapeHtml(booking.paymentMethod)}</span>
+              <span class="text-amberforge font-semibold">রিসিট দেখুন →</span>
+            </div>
+          `;
+        } else {
+          // খালি স্লট কার্ড
+          card.onclick = () => openBookingModal(slotNum);
+          card.className =
+            'slot-card text-left rounded-2xl bg-gradient-to-br from-emerald-950/20 via-obsidian to-obsidian border border-emerald-500/35 hover:border-flame hover:shadow-ember p-4 flex flex-col justify-between gap-3 cursor-pointer group';
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-display text-lg font-bold text-white group-hover:text-flame transition">SLOT #${formatSlotNumber(slotNum)}</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                খালি আছে
+              </span>
+            </div>
+            <div class="py-1">
+              <p class="text-sm font-semibold text-zinc-200 group-hover:text-white">এই স্লটটি বুক করুন</p>
+              <p class="text-xs text-zinc-400 mt-0.5">এন্ট্রি ফি: <strong class="text-amberforge">৳ ${mode.entryFee}</strong></p>
+            </div>
+            <div class="flex items-center justify-between text-xs pt-2 border-t border-zinc-800/80">
+              <span class="text-zinc-400">${mode.shortLabel}</span>
+              <span class="text-flame font-bold group-hover:translate-x-0.5 transition-transform">সিলেক্ট করুন +</span>
+            </div>
+          `;
+        }
+
+        grid.appendChild(card);
+      }
+
+      availableCountEl.textContent = availableTotal;
+      bookedCountEl.textContent = bookedTotal;
+
+      if (grid.children.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full rounded-2xl bg-obsidian/80 border border-zinc-800 p-8 text-center space-y-2">
+            <p class="text-base font-bold text-white">এই মোডে আর কোনো খালি স্লট অবশিষ্ট নেই!</p>
+            <p class="text-xs sm:text-sm text-zinc-400">অন্য কোনো মোড (যেমন ২v২, ৩v৩ বা ৪v৪) অথবা রাতের সেশন চেষ্টা করুন।</p>
+          </div>
+        `;
+      }
+    }
+
+    // ম্যাচ ব্র্যাকেট প্রিভিউ রেন্ডার
+    function renderMatchBracket() {
+      const mode = getCurrentMode();
+      const label = document.getElementById('bracketModeLabel');
+      const container = document.getElementById('matchBracketPreview');
+
+      label.textContent = mode.shortLabel;
+      container.innerHTML = '';
+
+      mode.brackets.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl bg-obsidian/90 border border-zinc-800 p-3.5 space-y-1.5';
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-flame/15 text-flame">ধাপ ০${idx + 1}</span>
+            <span class="text-xs text-zinc-500">${mode.shortLabel}</span>
+          </div>
+          <p class="text-sm font-bold text-white">${item.stage}</p>
+          <p class="text-xs text-zinc-400 leading-relaxed">${item.desc}</p>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // হেডার বুকিং ব্যাজ আপডেট
+    function updateHeaderBadge() {
+      const totalBookings = Object.keys(appState.bookings).length;
+      document.getElementById('headerBookingBadge').textContent = totalBookings;
+    }
+
+    // সব সেকশন একসাথে রেন্ডার করা
+    function renderAll() {
+      renderModeTabs();
+      renderSelectedModeBanner();
+      renderSlotsGrid();
+      renderMatchBracket();
+      updateHeaderBadge();
+    }
+
+    // বুকিং মডাল ওপেন
+    function openBookingModal(slotNumber) {
+      const mode = getCurrentMode();
+      const batchLabel = appState.activeBatch === 'evening' ? 'সন্ধ্যার সেশন' : 'রাতের চ্যাম্পিয়নশিপ';
+
+      appState.pendingSlotNumber = slotNumber;
+      document.getElementById('bookingModalTitle').textContent = `স্লট #${formatSlotNumber(slotNumber)} বুকিং করুন`;
+      document.getElementById('modalModeSummary').textContent = `${mode.title} • ${batchLabel}`;
+      document.getElementById('modalEntryFee').textContent = `৳ ${mode.entryFee}`;
+      document.getElementById('bookingFormError').classList.add('hidden');
+      document.getElementById('slotBookingForm').reset();
+
+      const modal = document.getElementById('bookingModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('teamNameInput').focus();
+    }
+
+    function closeBookingModal() {
+      appState.pendingSlotNumber = null;
+      const modal = document.getElementById('bookingModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // বুকিং ফর্ম সাবমিট হ্যান্ডলার
+    function handleBookingSubmit(event) {
+      event.preventDefault();
+
+      const slotNumber = appState.pendingSlotNumber;
+      if (!slotNumber) return;
+
+      const mode = getCurrentMode();
+      const key = getBookingKey(slotNumber);
+      const errorEl = document.getElementById('bookingFormError');
+
+      if (appState.bookings[key]) {
+        errorEl.textContent = 'দুঃখিত, এই স্লটটি ইতিমধ্যে অন্য কেউ বুক করে ফেলেছে।';
+        errorEl.classList.remove('hidden');
+        return;
+      }
+
+      const teamName = document.getElementById('teamNameInput').value.trim();
+      const ffUid = document.getElementById('ffUidInput').value.trim();
+      const whatsapp = document.getElementById('whatsappInput').value.trim();
+      const trxId = document.getElementById('trxIdInput').value.trim();
+      const paymentRadio = document.querySelector('input[name="paymentMethod"]:checked');
+      const paymentMethod = paymentRadio ? paymentRadio.value : 'bKash';
+
+      if (teamName.length < 2 || ffUid.length < 6 || trxId.length < 4) {
+        errorEl.textContent = 'অনুগ্রহ করে সঠিক টিম/প্লেয়ারের নাম, ফ্রি ফায়ার UID এবং ট্রানজেকশন তথ্য দিন।';
+        errorEl.classList.remove('hidden');
+        return;
+      }
+
+      const ticketCode = `FF-${appState.activeBatch === 'evening' ? 'EV' : 'NT'}-${mode.id.toUpperCase()}-${formatSlotNumber(slotNumber)}-${Math.floor(100 + Math.random() * 900)}`;
+      const nowTime = new Date().toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' });
+
+      const newBooking = {
+        key,
+        batch: appState.activeBatch,
+        modeId: mode.id,
+        modeTitle: mode.title,
+        shortLabel: mode.shortLabel,
+        entryFee: mode.entryFee,
+        matchTime: mode.times[appState.activeBatch],
+        slotNumber,
+        teamName,
+        ffUid,
+        whatsapp,
+        paymentMethod,
+        trxId,
+        ticketCode,
+        bookedAt: nowTime,
+      };
+
+      appState.bookings[key] = newBooking;
+      closeBookingModal();
+      renderAll();
+      openTicketModal(slotNumber);
+      showToast(`স্লট #${formatSlotNumber(slotNumber)} সফলভাবে বুক হয়েছে!`);
+    }
+
+    // বুকিং টিকিট / রিসিট মডাল ওপেন
+    function openTicketModal(slotNumber, customBooking = null) {
+      const booking = customBooking || appState.bookings[getBookingKey(slotNumber)];
+      if (!booking) return;
+
+      const modeInfo = TOURNAMENT_MODES.find((m) => m.id === booking.modeId) || getCurrentMode();
+      const batchLabel = booking.batch === 'evening' ? 'সন্ধ্যার সেশন' : 'রাতের চ্যাম্পিয়নশিপ';
+      const matchTime = booking.matchTime || modeInfo.times[booking.batch];
+
+      document.getElementById('ticketTitle').textContent = `স্লট #${formatSlotNumber(booking.slotNumber)} • ${booking.shortLabel || modeInfo.shortLabel}`;
+      document.getElementById('ticketCode').textContent = `টিকিট কোড: ${booking.ticketCode}`;
+
+      document.getElementById('ticketDetailsBody').innerHTML = `
+        <div class="flex justify-between py-1.5 border-b border-zinc-800/80">
+          <span class="text-zinc-400">টুর্নামেন্ট মোড:</span>
+          <span class="font-bold text-white">${escapeHtml(booking.modeTitle || modeInfo.title)}</span>
+        </div>
+        <div class="flex justify-between py-1.5 border-b border-zinc-800/80">
+          <span class="text-zinc-400">সেশন ও সময়:</span>
+          <span class="font-semibold text-amberforge">${batchLabel} (${matchTime})</span>
+        </div>
+        <div class="flex justify-between py-1.5 border-b border-zinc-800/80">
+          <span class="text-zinc-400">টিম / প্লেয়ার নাম:</span>
+          <span class="font-bold text-white">${escapeHtml(booking.teamName)}</span>
+        </div>
+        <div class="flex justify-between py-1.5 border-b border-zinc-800/80">
+          <span class="text-zinc-400">ফ্রি ফায়ার UID:</span>
+          <span class="font-mono font-bold text-zinc-100">${escapeHtml(booking.ffUid)}</span>
+        </div>
+        <div class="flex justify-between py-1.5 border-b border-zinc-800/80">
+          <span class="text-zinc-400">WhatsApp:</span>
+          <span class="font-mono text-zinc-200">${escapeHtml(booking.whatsapp)}</span>
+        </div>
+        <div class="flex justify-between py-1.5 border-b border-zinc-800/80">
+          <span class="text-zinc-400">পেমেন্ট ও TrxID:</span>
+          <span class="font-semibold text-emerald-400">${escapeHtml(booking.paymentMethod)} • ${escapeHtml(booking.trxId)}</span>
+        </div>
+        <div class="flex justify-between py-1.5">
+          <span class="text-zinc-400">এন্ট্রি ফি:</span>
+          <span class="font-bold text-white">৳ ${booking.entryFee || modeInfo.entryFee}</span>
+        </div>
+      `;
+
+      const cancelBtn = document.getElementById('cancelSlotBtn');
+      cancelBtn.onclick = () => cancelBooking(booking.key);
+
+      const modal = document.getElementById('ticketModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeTicketModal() {
+      const modal = document.getElementById('ticketModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // বুকিং বাতিল করা (টেস্টিং ও ম্যানেজমেন্টের সুবিধার্থে)
+    function cancelBooking(bookingKey) {
+      if (!appState.bookings[bookingKey]) return;
+      delete appState.bookings[bookingKey];
+      closeTicketModal();
+      renderAll();
+      if (!document.getElementById('myBookingsModal').classList.contains('hidden')) {
+        renderMyBookingsList();
+      }
+      showToast('বুকিংটি বাতিল করা হয়েছে এবং স্লটটি পুনরায় খালি করা হয়েছে।');
+    }
+
+    // "আমার বুকিং" মডাল খোলা ও রেন্ডার করা
+    function openMyBookingsModal() {
+      renderMyBookingsList();
+      const modal = document.getElementById('myBookingsModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeMyBookingsModal() {
+      const modal = document.getElementById('myBookingsModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderMyBookingsList() {
+      const container = document.getElementById('myBookingsList');
+      const list = Object.values(appState.bookings);
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-2xl bg-obsidian/80 border border-zinc-800 p-8 text-center space-y-2">
+            <p class="text-base font-bold text-white">এখনো কোনো স্লট বুক করা হয়নি</p>
+            <p class="text-xs sm:text-sm text-zinc-400">গ্রিড থেকে যেকোনো খালি স্লটে ক্লিক করে আপনার প্রথম টুর্নামেন্ট স্লট বুক করুন।</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = '';
+      list.forEach((b) => {
+        const modeInfo = TOURNAMENT_MODES.find((m) => m.id === b.modeId) || getCurrentMode();
+        const batchLabel = b.batch === 'evening' ? 'সন্ধ্যার সেশন' : 'রাতের চ্যাম্পিয়নশিপ';
+        const row = document.createElement('div');
+        row.className = 'rounded-2xl bg-obsidian/90 border border-zinc-800 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+        row.innerHTML = `
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-flame/20 text-flame">${b.shortLabel || modeInfo.shortLabel}</span>
+              <span class="text-sm font-bold text-white">স্লট #${formatSlotNumber(b.slotNumber)} — ${escapeHtml(b.teamName)}</span>
+              <span class="text-[11px] text-zinc-400">(${batchLabel})</span>
+            </div>
+            <p class="text-xs text-zinc-400">
+              UID: <span class="text-zinc-200 font-mono">${escapeHtml(b.ffUid)}</span> •
+              পেমেন্ট: <span class="text-emerald-400">${escapeHtml(b.paymentMethod)} (${escapeHtml(b.trxId)})</span> •
+              টিকিট: <span class="text-amberforge font-mono">${escapeHtml(b.ticketCode)}</span>
+            </p>
+          </div>
+          <div class="flex items-center gap-2 self-end sm:self-center">
+            <button
+              type="button"
+              onclick='closeMyBookingsModal(); openTicketModal(${b.slotNumber}, ${JSON.stringify(b).replace(/'/g, "&#39;")});'
+              class="px-3 py-1.5 rounded-xl bg-surface hover:bg-zinc-800 border border-zinc-700 text-xs font-semibold text-white transition cursor-pointer"
+            >
+              টিকিট দেখুন
+            </button>
+            <button
+              type="button"
+              onclick="cancelBooking('${b.key}')"
+              class="px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-xs font-semibold text-rose-300 transition cursor-pointer"
+            >
+              বাতিল
+            </button>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    // পেমেন্ট নম্বর কপি করার ফাংশন (iFrame নিরাপদ execCommand সহ)
+    function copyPaymentNumber() {
+      const numberText = '017XX-XXXXXX';
+      const feedback = document.getElementById('copyFeedback');
+
+      try {
+        const tempInput = document.createElement('input');
+        tempInput.value = numberText;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        feedback.classList.remove('hidden');
+        showToast('পেমেন্ট নম্বর কপি করা হয়েছে');
+        setTimeout(() => feedback.classList.add('hidden'), 2500);
+      } catch (err) {
+        feedback.textContent = 'নম্বর: 017XX-XXXXXX';
+        feedback.classList.remove('hidden');
+      }
+    }
+
+    // টোস্ট মেসেজ দেখানো
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toastNotification');
+      const msgEl = document.getElementById('toastMessage');
+      msgEl.textContent = message;
+      toast.classList.remove('hidden');
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3000);
+    }
+
+    // XSS সুরক্ষার জন্য HTML এস্কেপ হেল্পার
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Escape কী চাপলে মডাল বন্ধ করার সুবিধা
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeBookingModal();
+        closeTicketModal();
+        closeMyBookingsModal();
+      }
+    });
+
+    // অ্যাপ ইনিশিয়ালাইজেশন
+    seedInitialBookings();
+    renderAll();
+  </script>
+</body>
+</html>
